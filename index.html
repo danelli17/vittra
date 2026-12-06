@@ -114,6 +114,8 @@ kbd{font:700 14px "Pixelify Sans",monospace;background:#24365e;color:var(--gold)
 .dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
 .os{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column}
 .os.you{border-color:var(--gold)}
+.os.web{margin-top:28px}
+.os.web .head svg{width:36px;height:36px}
 .os .head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
 .os .head svg{width:40px;height:40px;flex:none}
 .os h3{font-size:28px;margin:0}
@@ -140,7 +142,7 @@ footer img{width:28px;image-rendering:pixelated;border-radius:5px}
 <nav aria-label="Main">
   <a class="brand" href="#top"><img src="img/icon.png" alt="">VITTRA</a>
   <div class="links">
-    <a href="#story">Story</a><a href="#play">The game</a><a href="#crew">Crew</a><a href="#screens">Screens</a><a href="#controls">Controls</a><a class="get" href="#download">Download</a>
+    <a href="#story">Story</a><a href="#play">The game</a><a href="#crew">Crew</a><a href="#screens">Screens</a><a href="#controls">Controls</a><a class="get" href="play/">Play now</a>
   </div>
 </nav>
 
@@ -150,8 +152,12 @@ footer img{width:28px;image-rendering:pixelated;border-radius:5px}
   <div class="copy">
     <h1 style="margin:0"><img class="logo" src="img/logo.png" alt="VITTRA"></h1>
     <div class="tag">A Branäs folk tale</div>
-    <p class="sub">One night. One mountain. A storm, a sleeping valley, and a kitchen crew who know the old songs. A top-down pixel adventure, free for Mac and Windows.</p>
+    <p class="sub">One night. One mountain. A storm, a sleeping valley, and a kitchen crew who know the old songs. A free top-down pixel adventure: play it in your browser on any phone or computer, or download it for Mac and Windows.</p>
     <div class="btns" id="heroBtns">
+      <a class="btn" id="b-play" href="play/">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>
+        <span>Play in your browser<small>iPhone · Android · any computer</small></span>
+      </a>
       <a class="btn main" id="b-mac" href="https://github.com/danelli17/vittra/releases/latest/download/Vittra.zip">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8 2.3-1.3 3.1-2.5c1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>
         <span>Download for Mac<small>89 MB · macOS 12 or later</small></span>
@@ -161,7 +167,7 @@ footer img{width:28px;image-rendering:pixelated;border-radius:5px}
         <span>Download for Windows<small>80 MB · Windows 10 / 11, 64-bit</small></span>
       </a>
     </div>
-    <p class="note">Free. No account, no installer. Unzip and play. <a href="#download">First-launch help</a></p>
+    <p class="note">Free. No account. Phones play in the browser, sideways. <a href="#download">Help and tips</a></p>
   </div>
 </header>
 
@@ -230,7 +236,7 @@ footer img{width:28px;image-rendering:pixelated;border-radius:5px}
 <section class="band play" id="controls">
   <div class="wrap">
     <h2>How to play</h2>
-    <p class="lead">Keyboard or Xbox controller; the game switches the moment you touch one. Rest at bonfires to heal and save. Stuck? Press the hint button.</p>
+    <p class="lead">Keyboard, Xbox controller or touch screen; the game switches the moment you use one. On a phone the buttons are on screen and work like a controller's: tap <b>Sing</b>, then the notes. Rest at bonfires to heal and save. Stuck? Press the hint button (? on a phone).</p>
     <div class="ctrl">
       <div class="scroll"><table id="ctrlA"><thead><tr><th>Action</th><th>Keyboard</th><th>Controller</th></tr></thead><tbody></tbody></table></div>
       <div class="scroll"><table id="ctrlB"><thead><tr><th>Action</th><th>Keyboard</th><th>Controller</th></tr></thead><tbody></tbody></table></div>
@@ -240,8 +246,18 @@ footer img{width:28px;image-rendering:pixelated;border-radius:5px}
 
 <section class="band get" id="download">
   <div class="wrap">
-    <h2>Download VITTRA</h2>
-    <p class="lead">Free to play and share. The game isn't signed by Apple or Microsoft yet, so the first launch needs one extra click. After that it opens normally.</p>
+    <h2>Play or download VITTRA</h2>
+    <p class="lead">Free to play and share. Play instantly in a browser, or download the full app for Mac or Windows. The apps aren't signed by Apple or Microsoft yet, so their first launch needs one extra click.</p>
+    <div class="os web" id="os-web">
+      <div class="head"><svg viewBox="0 0 24 24" fill="#ffd27a" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg><h3>Play in your browser</h3><span class="badge">Your phone</span></div>
+      <div class="meta">iPhone and iPad (Safari), Android (Chrome), and any computer · about 65 MB on the first visit, then cached</div>
+      <a class="btn main" href="play/">Play now</a>
+      <ol>
+        <li>Turn your phone <b>sideways</b>. The stick is on the left; <b>A B X Y</b>, Soup and Swap are on the right. Tap <b>Sing</b>, then tap the notes.</li>
+        <li>On iPhone, tap <b>Share › Add to Home Screen</b> and open VITTRA from there to play in full screen.</li>
+        <li>Your progress saves in that browser, on that device. A keyboard or Xbox controller works too.</li>
+      </ol>
+    </div>
     <div class="dl">
       <div class="os" id="os-mac">
         <div class="head"><svg viewBox="0 0 24 24" fill="#eef4fb" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8 2.3-1.3 3.1-2.5c1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg><h3>Mac</h3><span class="badge">Your computer</span></div>
@@ -293,7 +309,7 @@ footer img{width:28px;image-rendering:pixelated;border-radius:5px}
   const CREW = [
     ["daniel", "Daniel", "Sous chef · the singer", "Sings the old songs", "From the start"],
     ["gabriel", "Gabriel", "Sous chef · the strong arm", "Lifts and throws", "From the start"],
-    ["andrush", "Andrush", "Maintenance · the fixer", "Repairs anything", "From the start"],
+    ["andrush", "Anders", "Maintenance · the fixer", "Repairs anything", "From the start"],
     ["jake", "Jake", "Head chef · fire", "Blowtorch", "Joins in Act 2"],
     ["martins", "Martins", "Head chef · the mountain", "Push and slam", "Joins in Act 3"],
     ["safe", "Safe", "F&B manager", "Talks anyone round", "Joins in Act 4"]
@@ -310,8 +326,8 @@ footer img{width:28px;image-rendering:pixelated;border-radius:5px}
     ["Move", "WASD", "Left stick"], ["Attack", "J", "X"], ["Roll", "K", "B"], ["Talk and use", "E", "A"], ["Crew skill", "L", "Y"],
     ["Sing a song", "Hold F + WASD", "Hold LT + Y B A X"], ["Switch crew", "Q", "RB"], ["Drink soup (heal)", "R", "LB"], ["Map", "M", "View"], ["Menu", "Esc", "Menu"], ["Hint", "H", "R3"]
   ];
-  // Andrush's game portrait is being repainted: show him as a lamp-lit silhouette for now
-  const ANDRUSH = '<svg viewBox="0 0 64 64" shape-rendering="crispEdges" role="img" aria-label="Andrush, in silhouette"><rect width="64" height="64" fill="#1a2440"/><defs><linearGradient id="beam" x1="0" x2="1"><stop offset="0" stop-color="#ffd27a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></linearGradient></defs><path fill="url(#beam)" d="M33 15 64 2v26z"/><path fill="#0c1430" d="M20 15h24v4h2v12h-2v8h-2v4h-4v3h10l8 4v14H8V50l8-4h10v-3h-4v-4h-2v-8h-2V19h2z"/><path fill="#ffd27a" d="M30 15h4v3h-4z"/><path fill="#24365e" d="M22 26h8v1h-8zM34 26h8v1h-8zM30 26h4v1h-4z"/><path fill="#a9bbd8" opacity=".55" d="M23 27h2v1h-2zM35 27h2v1h-2z"/><path fill="#e8731f" opacity=".85" d="M8 50l8-4h10l6 6 6-6h10l8 4v14H8z"/><path fill="#0c1430" opacity=".35" d="M31 52h2v12h-2z"/></svg>';
+  // Anders' game portrait is being repainted: show him as a lamp-lit silhouette for now
+  const ANDRUSH = '<svg viewBox="0 0 64 64" shape-rendering="crispEdges" role="img" aria-label="Anders, in silhouette"><rect width="64" height="64" fill="#1a2440"/><defs><linearGradient id="beam" x1="0" x2="1"><stop offset="0" stop-color="#ffd27a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></linearGradient></defs><path fill="url(#beam)" d="M33 15 64 2v26z"/><path fill="#0c1430" d="M20 15h24v4h2v12h-2v8h-2v4h-4v3h10l8 4v14H8V50l8-4h10v-3h-4v-4h-2v-8h-2V19h2z"/><path fill="#ffd27a" d="M30 15h4v3h-4z"/><path fill="#24365e" d="M22 26h8v1h-8zM34 26h8v1h-8zM30 26h4v1h-4z"/><path fill="#a9bbd8" opacity=".55" d="M23 27h2v1h-2zM35 27h2v1h-2z"/><path fill="#e8731f" opacity=".85" d="M8 50l8-4h10l6 6 6-6h10l8 4v14H8z"/><path fill="#0c1430" opacity=".35" d="M31 52h2v12h-2z"/></svg>';
   const reel = document.getElementById('reel');
   reel.innerHTML = PAGES.map((p, i) => `<figure class="page" id="p${i + 1}"><img src="img/story/${i + 1}.jpg" alt="Story page ${i + 1}: ${esc(p[0])}" loading="${i < 2 ? 'eager' : 'lazy'}" width="1536" height="864"><figcaption><div class="k">${i + 1} / 8 · ${esc(p[0])}</div><p>${esc(p[1])}</p></figcaption></figure>`).join('');
   document.getElementById('crewgrid').innerHTML = CREW.map(c => `<article class="mate"><div class="face">${c[0] === 'andrush' ? ANDRUSH : `<img src="img/crew/${c[0]}.png" alt="Pixel portrait of ${esc(c[1])}" width="192" height="192" loading="lazy">`}</div><div class="t"><h3>${esc(c[1])}</h3><div class="role">${esc(c[2])}</div><div class="skill">${esc(c[3])}</div><div class="when">${esc(c[4])}</div></div></article>`).join('');
@@ -332,8 +348,10 @@ footer img{width:28px;image-rendering:pixelated;border-radius:5px}
   reel.addEventListener('scroll', () => { clearTimeout(st); st = setTimeout(() => { const x = reel.scrollLeft; let best = 0; pages.forEach((p, i) => { if (Math.abs(p.offsetLeft - reel.offsetLeft - x) < Math.abs(pages[best].offsetLeft - reel.offsetLeft - x)) best = i; }); cur = best; count.textContent = (cur + 1) + ' / ' + pages.length; }, 80); }, { passive: true });
 
   // put the visitor's own platform first
-  const ua = navigator.userAgent, win = /Windows/i.test(ua), mac = /Macintosh|Mac OS X/i.test(ua) && !/iPhone|iPad/i.test(ua);
-  if (win) { const bw = document.getElementById('b-win'), bm = document.getElementById('b-mac'); bw.classList.add('main'); bm.classList.remove('main'); bw.parentNode.insertBefore(bw, bm); document.getElementById('os-win').classList.add('you'); document.querySelector('.dl').prepend(document.getElementById('os-win')); }
+  const ua = navigator.userAgent, phone = /iPhone|iPad|iPod|Android/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const win = !phone && /Windows/i.test(ua), mac = !phone && /Macintosh|Mac OS X/i.test(ua);
+  if (phone) { const bp = document.getElementById('b-play'); bp.classList.add('main'); document.getElementById('b-mac').classList.remove('main'); document.getElementById('os-web').classList.add('you'); }
+  if (phone) {} else if (win) { const bw = document.getElementById('b-win'), bm = document.getElementById('b-mac'); bw.classList.add('main'); bm.classList.remove('main'); bw.parentNode.insertBefore(bw, bm); document.getElementById('os-win').classList.add('you'); document.querySelector('.dl').prepend(document.getElementById('os-win')); }
   else if (mac) document.getElementById('os-mac').classList.add('you');
 
   // pixel snow over the opening painting, in three depths like the game's intro

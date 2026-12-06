@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Play VITTRA</title>
+<meta name="theme-color" content="#070d22">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="VITTRA">
+<link rel="manifest" href="TemplateData/manifest.webmanifest">
+<link rel="icon" href="TemplateData/icon192.png">
+<link rel="apple-touch-icon" href="TemplateData/icon180.png">
+<style>
+html,body{margin:0;height:100%;background:#070d22;color:#eef4fb;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#game{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;display:block;background:#070d22;outline:none}
+.layer{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));text-align:center;background:linear-gradient(rgba(7,13,34,.55),rgba(7,13,34,.9)),url("TemplateData/bg.jpg") center/cover #070d22;z-index:5}
+.logo{width:min(440px,70vw);max-height:30vh;object-fit:contain;filter:drop-shadow(0 6px 20px rgba(0,0,0,.6))}
+.bar{width:min(360px,70vw);height:12px;border-radius:6px;background:#14204a;border:1px solid #24365e;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7de8ff,#ffd27a);transition:width .2s}
+.msg{color:#a9bbd8;font-size:15px;max-width:34em}
+.msg b{color:#eef4fb}
+button.play{font:700 20px system-ui,sans-serif;color:#1a1205;background:#ffd27a;border:0;border-radius:12px;min-height:56px;padding:12px 34px;cursor:pointer}
+button.play:focus-visible{outline:3px solid #7de8ff;outline-offset:3px}
+a{color:#7de8ff}
+#rotate{display:none;z-index:9;background:#070d22}
+#rotate svg{width:84px;height:84px;animation:turn 2.4s ease-in-out infinite}
+@keyframes turn{0%,20%{transform:rotate(0)}50%,80%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+@media (orientation:portrait) and (pointer:coarse){#rotate{display:flex}}
+#err{display:none;z-index:8}
+#fs{position:fixed;right:max(10px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));z-index:4;display:none;width:40px;height:40px;border-radius:10px;border:1px solid #24365e;background:rgba(7,13,34,.6);color:#eef4fb;font:20px system-ui;cursor:pointer}
+@media (prefers-reduced-motion:reduce){#rotate svg{animation:none}.bar i{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="game" tabindex="-1"></canvas>
+
+<div class="layer" id="load">
+  <img class="logo" src="TemplateData/logo.png" alt="VITTRA">
+  <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+  <div class="msg" id="status">Loading the mountain… 0%</div>
+  <div class="msg" id="tip">The first load is about 65 MB. After that it starts from your browser's cache.</div>
+</div>
+
+<div class="layer" id="gate" style="display:none">
+  <img class="logo" src="TemplateData/logo.png" alt="VITTRA">
+  <button class="play" id="go" type="button">Tap to play</button>
+  <div class="msg" id="hint"></div>
+</div>
+
+<div class="layer" id="rotate" aria-live="polite">
+  <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="20" y="6" width="24" height="52" rx="5" fill="none" stroke="#7de8ff" stroke-width="4"/><circle cx="32" cy="51" r="2.5" fill="#7de8ff"/></svg>
+  <div><b>Turn your phone sideways</b></div>
+  <div class="msg">VITTRA plays in landscape.</div>
+</div>
+
+<div class="layer" id="err">
+  <img class="logo" src="TemplateData/logo.png" alt="VITTRA">
+  <div><b>The game couldn't start in this browser.</b></div>
+  <div class="msg" id="errmsg"></div>
+  <div class="msg">Try the latest Safari or Chrome, or <a href="../#download">download it for Mac or Windows</a>.</div>
+</div>
+
+<button id="fs" type="button" aria-label="Full screen">⤢</button>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const canvas = $("game");
+  const ua = navigator.userAgent;
+  const iOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const android = /Android/i.test(ua);
+  const mobile = iOS || android;
+  const standalone = window.navigator.standalone || matchMedia("(display-mode: fullscreen), (display-mode: standalone)").matches;
+
+  // no pinch-zoom, double-tap zoom or page bounce while playing
+  document.addEventListener("gesturestart", e => e.preventDefault());
+  document.addEventListener("dblclick", e => e.preventDefault());
+  document.addEventListener("touchmove", e => { if (e.target === canvas) e.preventDefault(); }, { passive: false });
+  document.addEventListener("contextmenu", e => e.preventDefault());
+
+  function showError(m) { $("load").style.display = "none"; $("gate").style.display = "none"; $("errmsg").textContent = String(m || ""); $("err").style.display = "flex"; }
+  function banner(msg, type) { if (type === "error") showError(msg); else console.warn(msg); }
+
+  const buildUrl = "Build";
+  const config = {
+    arguments: [],
+    dataUrl: buildUrl + "/Web.data.unityweb",
+    frameworkUrl: buildUrl + "/Web.framework.js.unityweb",
+    codeUrl: buildUrl + "/Web.wasm.unityweb",
+    streamingAssetsUrl: "StreamingAssets",
+    companyName: "Branas",
+    productName: "Vittra",
+    productVersion: "0.1.0",
+    showBanner: banner,
+    // sharp enough for text, light enough for phones
+    devicePixelRatio: Math.min(window.devicePixelRatio || 1, mobile ? 2 : 2.5),
+  };
+
+  let instance = null;
+  function fullscreen() {
+    const el = document.documentElement;
+    const req = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (req && !document.fullscreenElement) {
+      Promise.resolve(req.call(el, { navigationUI: "hide" })).then(() => {
+        if (screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(() => {});
+      }).catch(() => {});
+    }
+  }
+  // iPhone Safari has no full-screen API: the Home Screen app is the full-screen way
+  if (iOS && !standalone) $("hint").innerHTML = "For full screen: tap <b>Share</b>, then <b>Add to Home Screen</b>, and open VITTRA from there.";
+  else if (android) $("hint").textContent = "The game goes full screen when you tap.";
+  else $("hint").textContent = "Keyboard or Xbox controller. Your progress saves in this browser.";
+
+  $("fs").addEventListener("click", () => { if (instance) instance.SetFullscreen(1); });
+
+  const script = document.createElement("script");
+  script.src = buildUrl + "/Web.loader.js";
+  script.onerror = () => showError("The game files didn't load. Check your connection and reload the page.");
+  script.onload = () => {
+    if (typeof createUnityInstance !== "function") { showError("The loader didn't start."); return; }
+    createUnityInstance(canvas, config, p => {
+      const pc = Math.round(p * 100);
+      $("fill").style.width = pc + "%";
+      $("status").textContent = pc < 90 ? "Loading the mountain… " + pc + "%" : "Waking the hidden folk…";
+    }).then(u => {
+      instance = u;
+      $("load").style.display = "none";
+      // one tap unlocks sound (browsers require it) and, on Android, full screen in landscape
+      $("gate").style.display = "flex";
+      $("go").focus();
+      $("go").addEventListener("click", () => {
+        if (android) fullscreen();
+        $("gate").style.display = "none";
+        canvas.focus();
+        if (!mobile) $("fs").style.display = "block";
+      }, { once: true });
+    }).catch(showError);
+  };
+  document.body.appendChild(script);
+  if (!mobile) canvas.addEventListener("pointerdown", () => canvas.focus());
+}
+</script>
+</body>
+</html>
